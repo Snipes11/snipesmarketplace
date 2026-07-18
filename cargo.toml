@@ -1,0 +1,21 @@
+[workspace]
+members = [
+    "programe/nft_marketplace",
+    "programe/snp_arena"
+]
+resolver = "2"
+
+[workspace.dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
+anyhow = "1.0"
+thiserror = "1.0"
+
+[profile.release]
+overflow-checks = true
+
+[profile.dev]
+overflow-checks = true
+
+[profile.test]
+overflow-checks = true

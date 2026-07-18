@@ -1,0 +1,840 @@
+/* TreasureHunt.module.css */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+  transition: all 0.3s ease;
+}
+
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+  padding-top: 72px;
+}
+
+.shell.collapsed .main {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+.content {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: white;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ffd700, #ff6b35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+/* Connect Wallet */
+.connectWallet {
+  text-align: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.connectWallet h2 {
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.connectWallet p {
+  color: #cbd5e1;
+}
+
+/* Character Selector */
+.characterSelector {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.characterSelector label {
+  font-weight: bold;
+  color: #ffd700;
+  margin-right: 15px;
+}
+
+.characterSelector select {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-right: 20px;
+  min-width: 300px;
+}
+
+.characterStats {
+  margin-top: 10px;
+  display: flex;
+  gap: 20px;
+}
+
+.characterStats span {
+  background: rgba(255, 215, 0, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #ffd700;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 20px;
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.tab.active {
+  background: linear-gradient(45deg, #ffd700, #ff6b35);
+  color: white;
+  font-weight: bold;
+}
+
+/* Map Section */
+.mapSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zoneSelector {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zoneSelector h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zoneButton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.zoneButton:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.zoneButton.active {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Map Container */
+.mapContainer {
+  display: flex;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.gridLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.verticalLine,
+.horizontalLine {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.verticalLine {
+  width: 1px;
+  height: 100%;
+}
+
+.horizontalLine {
+  height: 1px;
+  width: 100%;
+}
+
+.searchMarker {
+  position: absolute;
+  font-size: 20px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  animation: pulse 2s infinite;
+}
+
+.treasureMarker {
+  position: absolute;
+  font-size: 16px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.3s ease;
+}
+
+.treasureMarker:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.treasureMarker.common { filter: hue-rotate(0deg); }
+.treasureMarker.uncommon { filter: hue-rotate(120deg); }
+.treasureMarker.rare { filter: hue-rotate(240deg); }
+.treasureMarker.epic { filter: hue-rotate(280deg); }
+.treasureMarker.legendary { filter: hue-rotate(320deg) brightness(1.5); }
+
+/* Map Info */
+.mapInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.coordinates {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.coordinates span {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.legend {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.legend h4 {
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.legendItem {
+  color: #cbd5e1;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.rarityLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rarityLegend span {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.rarityLegend .common { background: #9ca3af; color: white; }
+.rarityLegend .uncommon { background: #22c55e; color: white; }
+.rarityLegend .rare { background: #3b82f6; color: white; }
+.rarityLegend .epic { background: #a855f7; color: white; }
+.rarityLegend .legendary { background: #f59e0b; color: white; }
+
+.searchResult {
+  background: rgba(34, 197, 94, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.searchResult h4 {
+  color: #22c55e;
+  margin-bottom: 8px;
+}
+
+.searchResult p {
+  color: #cbd5e1;
+}
+
+/* Treasures Section */
+.treasuresSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.treasuresHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.treasuresHeader h2 {
+  color: #ffd700;
+  margin: 0;
+}
+
+.treasureFilters select {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.treasuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.treasureCard {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.treasureCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.treasureCard.common { border-left: 4px solid #9ca3af; }
+.treasureCard.uncommon { border-left: 4px solid #22c55e; }
+.treasureCard.rare { border-left: 4px solid #3b82f6; }
+.treasureCard.epic { border-left: 4px solid #a855f7; }
+.treasureCard.legendary { border-left: 4px solid #f59e0b; }
+
+.treasureHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.treasureHeader h3 {
+  color: #ffd700;
+  margin: 0;
+}
+
+.rarity,
+.difficulty {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.rarity {
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffd700;
+}
+
+.difficulty {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.treasureProgress {
+  margin-bottom: 15px;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffd700, #ff6b35);
+  transition: width 0.3s ease;
+}
+
+.progressBar + span {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.cluesSection {
+  margin-bottom: 15px;
+}
+
+.cluesSection h4 {
+  color: #22c55e;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.clue {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-style: italic;
+  color: #cbd5e1;
+  border-left: 3px solid #22c55e;
+}
+
+.treasureFooter {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.coordinates {
+  font-size: 0.9rem;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.treasureActions {
+  display: flex;
+  gap: 10px;
+}
+
+.searchButton,
+.claimButton,
+.viewButton {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.searchButton {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.claimButton {
+  background: linear-gradient(45deg, #ffd700, #f59e0b);
+  color: black;
+}
+
+.viewButton {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.searchButton:hover,
+.claimButton:hover,
+.viewButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.attemptHistory {
+  margin-top: 10px;
+}
+
+.attemptHistory small {
+  color: #9ca3af;
+}
+
+/* Create Section */
+.createSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.createHeader {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.createHeader h2 {
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.createHeader p {
+  color: #cbd5e1;
+}
+
+.createForm {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+}
+
+.cluesSection {
+  margin-top: 20px;
+}
+
+.cluesSection h3 {
+  color: #22c55e;
+  margin-bottom: 15px;
+}
+
+.createButton {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(45deg, #ffd700, #ff6b35);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.createButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.createButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 60px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.emptyState h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.emptyState p {
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.primaryButton {
+  padding: 12px 24px;
+  background: linear-gradient(45deg, #ffd700, #ff6b35);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.secondaryButton {
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.secondaryButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-radius: 16px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalHeader h2 {
+  color: #ffd700;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 24px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.modalBody {
+  padding: 20px;
+  color: white;
+}
+
+.treasureDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.treasureInfo h3 {
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.treasureMeta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.treasureMeta span {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.treasureContents,
+.allClues,
+.treasureLocation {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.treasureContents h4,
+.allClues h4,
+.treasureLocation h4 {
+  color: #22c55e;
+  margin-bottom: 10px;
+}
+
+.clueDetail {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  border-left: 3px solid #22c55e;
+}
+
+.modalFooter {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confirmationDetails {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.confirmationDetails h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.confirmationDetails p {
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .mapContainer {
+    flex-direction: column;
+  }
+  
+  .map {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    flex-direction: column;
+  }
+  
+  .main {
+    margin-left: 0;
+  }
+  
+  .treasuresGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .zones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .treasureActions {
+    flex-direction: column;
+  }
+  
+  .modalContent {
+    width: 95%;
+    margin: 10px;
+  }
+}

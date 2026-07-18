@@ -1,0 +1,270 @@
+/* NFT Card Styles */
+.nftCard {
+  background: var(--card, #1a1f2e);
+  border: 1px solid var(--border, #2a2f3e);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.nftCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent, #0ea5a9);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Image Container */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg, #0a0e13);
+}
+
+.nftImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.nftCard:hover .nftImage {
+  transform: scale(1.05);
+}
+
+/* Auction Badge */
+.auctionBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  z-index: 2;
+  animation: pulse 2s infinite;
+}
+
+.auctionTime {
+  font-size: 0.625rem;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Overlay Actions */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.overlay.visible {
+  opacity: 1;
+}
+
+.cartBtn,
+.quickBuyBtn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.cartBtn {
+  background: var(--accent, #0ea5a9);
+  color: white;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.cartBtn:hover {
+  background: #0891b2;
+  transform: translateY(-1px);
+}
+
+.cartBtn.inCart {
+  background: #10b981;
+}
+
+.cartBtn.inCart:hover {
+  background: #059669;
+}
+
+.quickBuyBtn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1f2e;
+}
+
+.quickBuyBtn:hover {
+  background: white;
+  transform: translateY(-1px);
+}
+
+/* NFT Info */
+.nftInfo {
+  padding: 16px;
+}
+
+.nftName {
+  margin: 0 0 4px 0;
+  color: var(--text, #fff);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nftCollection {
+  margin: 0 0 8px 0;
+  color: var(--muted, #888);
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nftCreator {
+  margin: 0 0 12px 0;
+  color: var(--text-secondary, #aaa);
+  font-size: 0.75rem;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.priceSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.priceLabel {
+  color: var(--muted, #888);
+  font-size: 0.8rem;
+}
+
+.price {
+  color: var(--accent, #0ea5a9);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Mobile Actions */
+.mobileActions {
+  display: none;
+}
+
+.mobileCartBtn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--accent, #0ea5a9);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent, #0ea5a9);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.mobileCartBtn:hover {
+  background: var(--accent, #0ea5a9);
+  color: white;
+}
+
+.mobileCartBtn.inCart {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.mobileCartBtn.inCart:hover {
+  background: #059669;
+  border-color: #059669;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .overlay {
+    display: none;
+  }
+  
+  .mobileActions {
+    display: block;
+  }
+  
+  .nftCard:hover {
+    transform: none;
+  }
+  
+  .nftCard:hover .nftImage {
+    transform: none;
+  }
+}
+
+/* Grid Layout Support */
+.nftCard {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* Loading State */
+.nftCard.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.nftCard.loading .nftImage {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,29 @@
+[package]
+name = "snp_arena"
+version = "0.1.0"
+description = "SNP Arena - Battle arena and staking system for SNP tokens"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/your-username/snp-arena"
+homepage = "https://your-arena.com"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "snp_arena"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { workspace = true }
+anchor-spl = { workspace = true }
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["full"] }
+serde = "1.0"
+serde_json = "1.0"

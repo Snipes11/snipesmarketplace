@@ -1,0 +1,48 @@
+.shell {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar width control */
+.shell :global(.sidebar) {
+  flex-shrink: 0;
+}
+
+/* Main area */
+.mainArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+  padding-top: 72px;
+}
+
+/* Topbar stays clean */
+.mainArea :global(.topbar) {
+  height: 72px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Page content */
+.content {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+
+/* Remove sidebar spacing from mainArea; handled by Topbar only */
+
+/* Mobile */
+@media (max-width: 900px) {
+  .mainArea {
+    margin-left: 0 !important;
+  }
+}

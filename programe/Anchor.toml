@@ -1,0 +1,60 @@
+[toolchain]
+anchor_version = "0.31.1"
+solana_version = "2.3.10"
+# Using Solana version to match installed CLI
+
+[workspace]
+members = ["nft_marketplace", "snp_arena"]
+
+[programs.localnet]
+nft_marketplace = "A89QgLP6Zghp4HV4ewYzPcJ9Eyo1XRaP6tLKD786cyBF"
+snp_arena = "DpJnGz6GJXKpX2kPAn92Vd8qAebWbJMseUqALN2GtaMT"
+
+[programs.devnet]
+nft_marketplace = "bnKEnMnBa5SYqCJWFVZcfv3MxWf6LkdpRHogvUHh5Ge"
+snp_arena = "9AUyfkXkGE6GjBvJnDLT1b9Kz5qF6R8Reia92MKf4Ppy"
+
+[programs.testnet]
+nft_marketplace = "4XjHGsWrcAhj64scByLonsA1kc6SACDxGiYvgrVLk6TJ"
+snp_arena = "DpJnGz6GJXKpX2kPAn92Vd8qAebWbJMseUqALN2GtaMT"
+
+[programs.mainnet]
+nft_marketplace = "78N562hfiMGCWTUycyfz7ChJhB8v7LougUUHyLsEt2fS"
+snp_arena = "48MEwgnY2nUcCsuVJpXrsWQMhvPYn55U1Lc7hTBVxjLg"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+build = "anchor build"
+deploy = "anchor deploy"
+upgrade = "anchor upgrade"
+verify = "anchor verify"
+
+# Build scripts for individual programs
+build-marketplace = "anchor build --program-name nft_marketplace"
+build-arena = "anchor build --program-name snp_arena"
+deploy-marketplace = "anchor deploy --program-name nft_marketplace"
+deploy-arena = "anchor deploy --program-name snp_arena"
+
+[features]
+resolution = false
+skip-lint = false
+
+[test]
+startup_wait = 5000
+shutdown_wait = 2000
+upgradeable = true
+
+# Test validator configuration
+[[test.validator.account]]
+address = "5V2jMjAjqFSfRfrTr1e56GKcZNsMs3Pf8FzG5k2eaM88"
+filename = "tests/fixtures/snipes-token.json"
+
+[[test.validator.clone]]
+address = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+
+[[test.validator.clone]]
+address = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"

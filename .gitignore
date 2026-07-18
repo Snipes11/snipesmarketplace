@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.local
+target
+dist# Env files
+.env
+.env.local
+.env.development
+.env.production
+
+# Solana keypair
+*.json
+!package.json

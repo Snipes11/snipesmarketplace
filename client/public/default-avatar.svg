@@ -1,0 +1,7 @@
+<!-- SVG placeholder for default avatar -->
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#f3f4f6"/>
+  <circle cx="100" cy="85" r="30" fill="#d1d5db"/>
+  <path d="M100 130c-25 0-45 15-45 35v35h90v-35c0-20-20-35-45-35z" fill="#d1d5db"/>
+  <text x="100" y="190" text-anchor="middle" font-size="12" fill="#6b7280">Avatar</text>
+</svg>

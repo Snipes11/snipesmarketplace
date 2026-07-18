@@ -1,0 +1,223 @@
+/* styles/globals.css — global theme variables (NOT a CSS module) */
+* { box-sizing: border-box; }
+html, body, #__next { height: 100%; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+:root {
+  --sidebar-width: 220px;
+  --sidebar-width-collapsed: 72px;
+  /* Cryptø Cyberpunk Theme - Dark Mode */
+  --bg: #000000;
+  --text: #FFFFFF;
+  --muted: #A0A0A0;
+  --card: #121212;
+  --border: #1A1A1A;
+  --accent: #00FFB0;
+  
+  /* Primary Color Palette */
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-muted: #A0A0A0;
+  --card-bg: #121212;
+  --card-background: #121212;
+  --input-bg: #0F1A1F;
+  --primary: #00FFB0;
+  --secondary: #0A1420;
+  --success: #00FFB0;
+  --error: #FF0055;
+  --warning: #FFAA00;
+  --code-bg: #0F1A1F;
+  
+  /* Neon Glow Effects */
+  --neon-glow: 0 0 10px #00FFB0, 0 0 20px rgba(0, 255, 176, 0.5);
+  --neon-glow-strong: 0 0 15px #00FFB0, 0 0 30px rgba(0, 255, 176, 0.6), 0 0 45px rgba(0, 255, 176, 0.3);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --primary-bg: rgba(0, 255, 176, 0.1);
+  --primary-border: rgba(0, 255, 176, 0.3);
+  --primary-shadow: rgba(0, 255, 176, 0.4);
+  --attribute-bg: rgba(255, 255, 255, 0.03);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(18, 18, 18, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Mode Theme */
+body.light {
+  --bg: #FFFFFF;
+  --text: #000000;
+  --muted: #6B7280;
+  --card: #F8F9FA;
+  --border: #E5E7EB;
+  --accent: #00D19A;
+  
+  /* Light Mode Palette */
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --text-secondary: #2D3748;
+  --text-muted: #4A5568;
+  --card-bg: #F8F9FA;
+  --card-background: #F8F9FA;
+  --input-bg: #F3F4F6;
+  --primary: #00D19A;
+  --secondary: #E0F2FE;
+  --success: #00D19A;
+  --error: #DC2626;
+  --warning: #F59E0B;
+  --code-bg: #F3F4F6;
+  
+  /* Light Mode Glow Effects */
+  --neon-glow: 0 0 8px rgba(0, 209, 154, 0.3), 0 0 16px rgba(0, 209, 154, 0.2);
+  --neon-glow-strong: 0 0 12px rgba(0, 209, 154, 0.4), 0 0 24px rgba(0, 209, 154, 0.3);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --primary-bg: rgba(0, 209, 154, 0.08);
+  --primary-border: rgba(0, 209, 154, 0.25);
+  --primary-shadow: rgba(0, 209, 154, 0.3);
+  --attribute-bg: rgba(0, 0, 0, 0.03);
+  
+  /* Light Glassmorphism */
+  --glass-bg: rgba(248, 249, 250, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+body.dark  { /* same as root */ }
+
+body { 
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  font-family: 'Inter', 'Poppins', 'Montserrat', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+/* Starry Space Background Effect - Dark Mode Only */
+body.dark::before,
+body:not(.light)::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 33% 80%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 15% 90%, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 200%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Light Mode Background - Clean Gradient */
+body.light::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 50%, #ECFDF5 100%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+a { 
+  color: inherit; 
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button { 
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Neon Button Styles */
+button:hover {
+  box-shadow: var(--neon-glow);
+}
+
+/* Heading Styles with Neon Glow */
+h1, h2, h3 {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 255, 176, 0.5);
+  font-weight: 700;
+}
+
+/* Card Glassmorphism Effect */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   APP LAYOUT SYSTEM
+   ========================= */
+
+.appRoot {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Sidebar space controller */
+.appMain {
+  flex: 1;
+  margin-left: 220px; /* sidebar open width */
+  transition: margin-left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.appMain.collapsed {
+  margin-left: 72px; /* sidebar collapsed width */
+}
+
+/* Content spacing under topbar */
+.appContent {
+  padding-top: 56px; /* topbar height */
+  padding-inline: 20px;
+  padding-bottom: 20px;
+  min-height: calc(100vh - 56px);
+}

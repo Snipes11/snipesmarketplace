@@ -1,0 +1,27 @@
+/* frontend/styles/CollectionCard.module.css */
+.card{
+  background:var(--card);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  transition:transform .15s;
+}
+.card:hover { transform: translateY(-6px); }
+
+.bannerWrap img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+
+.info{ padding:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+
+.left{ display:flex; gap:10px; align-items:center;}
+.logo{ width:48px; height:48px; border-radius:8px; object-fit:cover; }
+
+.name{ font-weight:700; font-size:1rem; }
+.creator{ color:var(--muted); font-size:.85rem; margin-top:4px; }
+
+.metrics{ text-align:right; font-size:.9rem; color:var(--muted); min-width:140px; }
+.verified{ color:var(--primary); margin-left:6px; font-weight:700; }

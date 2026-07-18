@@ -1,0 +1,40 @@
+{
+  "name": "snp-arena-backend",
+  "version": "1.0.0",
+  "main": "snpArenaServer.js",
+  "scripts": {
+    "start": "node snpArenaServer.js",
+    "dev": "nodemon snpArenaServer.js",
+    "oracle": "node snpArenaServer.js",
+    "marketplace": "node server.js",
+    "test": "node test/run-tests.js",
+    "test-direct": "node test/ai-nft-flow-test.js",
+    "test-comprehensive": "node test/comprehensive-test-suite.js",
+    "test-all": "npm run test-comprehensive"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "@metaplex-foundation/js": "^0.20.1",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.4",
+    "axios": "^1.13.2",
+    "bs58": "^5.0.0",
+    "cors": "^2.8.5",
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "form-data": "^4.0.4",
+    "mongoose": "^8.19.3",
+    "node-fetch": "^2.7.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "openai": "^4.104.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

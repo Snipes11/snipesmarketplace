@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@openzeppelin/contracts": "^5.4.0",
+    "@solana/web3.js": "^1.98.4",
+    "mongoose": "^8.19.2",
+    "next": "^16.0.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "xrpl": "^4.4.0"
+  }
+}
