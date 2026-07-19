@@ -11,3 +11,10 @@ dist# Env files
 # Solana keypair
 *.json
 !package.json
+
+# Next.js build outputs
+client/.next
+.next
+
+# Ignore runtime build artifacts
+client/.next/*
